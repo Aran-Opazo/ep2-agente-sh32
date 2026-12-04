@@ -1,0 +1,91 @@
+{
+  "resumen": {
+    "solicitudes": 5,
+    "precision_media": 0.767,
+    "tasa_exito": 0.6,
+    "chequeos_ok": 22,
+    "chequeos_total": 25,
+    "consistencia_media": 0.67,
+    "escenarios_con_repeticiones": 1,
+    "tasa_error": 0.2,
+    "tasa_truncadas": 0.6,
+    "correcciones_auditoria": 0,
+    "ajustes_compuerta": 0,
+    "latencia_p50_s": 373.6,
+    "latencia_p95_s": 443.1,
+    "latencia_media_reporte_s": 365.3,
+    "latencia_media_consulta_s": null,
+    "tokens_total": 76500,
+    "tokens_medio_reporte": 15300,
+    "tokens_medio_consulta": null,
+    "pct_cuota_diaria_total": 38.2,
+    "llamadas_llm_total": 19,
+    "herramientas_total": 39,
+    "redundantes_total": 3,
+    "tasa_redundancia": 0.08
+  },
+  "consistencia": [
+    {
+      "escenario": "V01",
+      "corridas": 3,
+      "consistencia": 0.67,
+      "firma_mas_frecuente": "49P/MEDIA/ABIERTA | correos: -",
+      "firmas_distintas": 2,
+      "precision_media": 0.944,
+      "cv_latencia": 0.08,
+      "cv_tokens": 0.17
+    }
+  ],
+  "kpis": [
+    {
+      "kpi": "Precisión de decisiones",
+      "pregunta": "¿Crea la OT correcta, con la criticidad, el estado y los avisos correctos?",
+      "valor": 0.767,
+      "meta": 0.95,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Consistencia",
+      "pregunta": "¿Si le doy el mismo reporte varias veces, decide lo mismo?",
+      "valor": 0.67,
+      "meta": 0.9,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Tiempo de respuesta (p95)",
+      "pregunta": "¿Cuánto espera el técnico por un reporte de falla en el peor caso habitual?",
+      "valor": 443.1,
+      "meta": 180,
+      "formato": "s",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Costo por reporte",
+      "pregunta": "¿Cuántos tokens gasta cada reporte de falla?",
+      "valor": 15300,
+      "meta": 12000,
+      "formato": "tokens",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Respuestas completas",
+      "pregunta": "¿Qué parte de las respuestas llega entera y sin error?",
+      "valor": 0.2,
+      "meta": 1.0,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "resumen": {
+    "solicitudes": 5,
+    "precision_media": 0.683,
+    "tasa_exito": 0.4,
+    "chequeos_ok": 13,
+    "chequeos_total": 18,
+    "consistencia_media": null,
+    "escenarios_con_repeticiones": 0,
+    "tasa_error": 0.0,
+    "tasa_truncadas": 0.0,
+    "correcciones_auditoria": 0,
+    "ajustes_compuerta": 0,
+    "latencia_p50_s": 331.2,
+    "latencia_p95_s": 514.4,
+    "latencia_media_reporte_s": 351.8,
+    "latencia_media_consulta_s": 1.4,
+    "tokens_total": 69734,
+    "tokens_medio_reporte": 17018,
+    "tokens_medio_consulta": 1661,
+    "pct_cuota_diaria_total": 34.9,
+    "llamadas_llm_total": 21,
+    "herramientas_total": 33,
+    "redundantes_total": 6,
+    "tasa_redundancia": 0.18
+  },
+  "consistencia": [],
+  "kpis": [
+    {
+      "kpi": "Precisión de decisiones",
+      "pregunta": "¿Crea la OT correcta, con la criticidad, el estado y los avisos correctos?",
+      "valor": 0.683,
+      "meta": 0.95,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Consistencia",
+      "pregunta": "¿Si le doy el mismo reporte varias veces, decide lo mismo?",
+      "valor": null,
+      "meta": 0.9,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": null,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Tiempo de respuesta (p95)",
+      "pregunta": "¿Cuánto espera el técnico por un reporte de falla en el peor caso habitual?",
+      "valor": 520.7,
+      "meta": 180,
+      "formato": "s",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Costo por reporte",
+      "pregunta": "¿Cuántos tokens gasta cada reporte de falla?",
+      "valor": 17018,
+      "meta": 12000,
+      "formato": "tokens",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Respuestas completas",
+      "pregunta": "¿Qué parte de las respuestas llega entera y sin error?",
+      "valor": 1.0,
+      "meta": 1.0,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": true,
+      "indicador": "IE1"
+    }
+  ]
+}
