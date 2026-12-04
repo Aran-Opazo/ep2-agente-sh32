@@ -1,0 +1,52 @@
+[
+  {
+    "kpi": "Precisión de decisiones",
+    "pregunta": "¿Crea la OT correcta, con la criticidad, el estado y los avisos correctos?",
+    "valor": 0.917,
+    "meta": 0.95,
+    "formato": "pct",
+    "mayor_es_mejor": true,
+    "cumple": false,
+    "indicador": "IE1"
+  },
+  {
+    "kpi": "Consistencia",
+    "pregunta": "¿Si le doy el mismo reporte varias veces, decide lo mismo?",
+    "valor": null,
+    "meta": 0.9,
+    "formato": "pct",
+    "mayor_es_mejor": true,
+    "cumple": null,
+    "indicador": "IE1"
+  },
+  {
+    "kpi": "Tiempo de respuesta (p95)",
+    "pregunta": "¿Cuánto espera el técnico por un reporte de falla en el peor caso habitual?",
+    "valor": 393.3,
+    "meta": 180,
+    "formato": "s",
+    "mayor_es_mejor": false,
+    "cumple": false,
+    "indicador": "IE2"
+  },
+  {
+    "kpi": "Costo por reporte",
+    "pregunta": "¿Cuántos tokens gasta cada reporte de falla?",
+    "valor": 16197,
+    "meta": 12000,
+    "formato": "tokens",
+    "mayor_es_mejor": false,
+    "cumple": false,
+    "indicador": "IE2"
+  },
+  {
+    "kpi": "Respuestas completas",
+    "pregunta": "¿Qué parte de las respuestas llega entera y sin error?",
+    "valor": 0.5,
+    "meta": 1.0,
+    "formato": "pct",
+    "mayor_es_mejor": true,
+    "cumple": false,
+    "indicador": "IE1"
+  }
+]

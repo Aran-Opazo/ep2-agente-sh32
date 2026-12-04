@@ -1,0 +1,37 @@
+[
+  {
+    "solicitud": 1,
+    "posicion": 2,
+    "herramienta": "buscar_manual",
+    "consulta": "49P relé transferencia red 1 barra",
+    "similitud": 0.67
+  },
+  {
+    "solicitud": 1,
+    "posicion": 5,
+    "herramienta": "buscar_manual",
+    "consulta": "relé 49P luz transferencia red 1",
+    "similitud": 1.0
+  },
+  {
+    "solicitud": 1,
+    "posicion": 6,
+    "herramienta": "buscar_manual",
+    "consulta": "49P relé transferencia red 1 luz",
+    "similitud": 1.0
+  },
+  {
+    "solicitud": 1,
+    "posicion": 8,
+    "herramienta": "buscar_historial_fallas",
+    "consulta": "luz de transferencia red 1 encendida relé 49P",
+    "similitud": 0.83
+  },
+  {
+    "solicitud": 3,
+    "posicion": 2,
+    "herramienta": "buscar_manual",
+    "consulta": "código repuesto TR2 transformador rectificador 28V diagnóstico falla tensión baja barra PP2",
+    "similitud": 0.67
+  }
+]

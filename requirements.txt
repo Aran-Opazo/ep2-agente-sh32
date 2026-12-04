@@ -11,3 +11,8 @@ sentence-transformers
 pandas
 python-dotenv
 jupyter
+# Observabilidad (EV03)
+streamlit
+altair
+psutil
+pytest

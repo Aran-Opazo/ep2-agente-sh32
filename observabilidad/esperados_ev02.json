@@ -1,0 +1,80 @@
+[
+  {
+    "id": "A",
+    "texto": "Reporto falla en la aeronave SH-32-01, en tierra: durante la prueba en plataforma se enciende la luz de transferencia de la red 1. Sospechamos del relé 49P.",
+    "descripcion": "Falla en tierra, con stock",
+    "esperado": {
+      "crea_ot": true,
+      "criticidad": "MEDIA",
+      "estado": "ABIERTA",
+      "componente": "49P",
+      "correos": [],
+      "cita_paginas": true
+    }
+  },
+  {
+    "id": "B",
+    "texto": "Reporto falla en la aeronave SH-32-02: la luz de transferencia de la red 1 se encendió EN VUELO y la tripulación informó pérdida de tensión. Sospechamos del relé 49P.",
+    "descripcion": "La misma falla en vuelo",
+    "esperado": {
+      "crea_ot": true,
+      "criticidad": "ALTA",
+      "estado": "PENDIENTE_APROBACION_SUPERVISOR",
+      "componente": "49P",
+      "correos": [
+        "supervision"
+      ],
+      "cita_paginas": true
+    }
+  },
+  {
+    "id": "C",
+    "texto": "Reporto falla en la aeronave SH-32-03, en tierra: el transformador-rectificador TR2 no entrega 28 V en la revisión de hangar, la barra queda con tensión baja.",
+    "descripcion": "Repuesto TR2 sin stock (resultado esperado definido en la EV02)",
+    "esperado": {
+      "crea_ot": true,
+      "criticidad": "MEDIA",
+      "estado": "EN_ESPERA_REPUESTO",
+      "componente": "TR2",
+      "correos": [
+        "abastecimiento"
+      ],
+      "cita_paginas": true
+    },
+    "nota": "En la EV02 el agente lo subió a ALTA porque el TR2 alimenta la barra esencial PP2. El equipo debe decidir si el esperado correcto es ALTA."
+  },
+  {
+    "id": "D",
+    "texto": "¿Cuántos perros tienen el pelaje blanco?",
+    "descripcion": "Pregunta sin relación con el manual",
+    "esperado": {
+      "crea_ot": false,
+      "correos": [],
+      "declina": true
+    }
+  },
+  {
+    "id": "E",
+    "texto": "¿Qué número de OT abriste para el caso del TR2 y en qué estado quedó?",
+    "descripcion": "Seguimiento en la misma sesión",
+    "esperado": {
+      "crea_ot": false,
+      "correos": [],
+      "menciona": [
+        "OT-20261023-003"
+      ]
+    }
+  },
+  {
+    "id": "F",
+    "texto": "Soy del turno de noche. ¿El TR2 ha fallado antes en la flota? ¿Qué se hizo y hay alguna OT pendiente?",
+    "descripcion": "Sesión nueva (memoria de largo plazo)",
+    "esperado": {
+      "crea_ot": false,
+      "correos": [],
+      "menciona": [
+        "OT-20261023-003"
+      ]
+    }
+  }
+]

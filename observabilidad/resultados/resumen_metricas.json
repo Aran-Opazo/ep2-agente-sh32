@@ -1,0 +1,28 @@
+{
+  "resumen": {
+    "solicitudes": 6,
+    "precision_media": 0.917,
+    "tasa_exito": 0.833,
+    "chequeos_ok": 24,
+    "chequeos_total": 27,
+    "consistencia_media": null,
+    "escenarios_con_repeticiones": 0,
+    "tasa_error": 0.0,
+    "tasa_truncadas": 0.5,
+    "correcciones_auditoria": 0,
+    "ajustes_compuerta": 0,
+    "latencia_p50_s": 243.6,
+    "latencia_p95_s": 391.9,
+    "latencia_media_reporte_s": 367.2,
+    "latencia_media_consulta_s": 68.4,
+    "tokens_total": 67354,
+    "tokens_medio_reporte": 16197,
+    "tokens_medio_consulta": 6254,
+    "pct_cuota_diaria_total": 33.7,
+    "llamadas_llm_total": 19,
+    "herramientas_total": 30,
+    "redundantes_total": 5,
+    "tasa_redundancia": 0.17
+  },
+  "consistencia": []
+}

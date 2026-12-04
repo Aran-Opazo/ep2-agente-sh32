@@ -70,9 +70,10 @@ ep2-agente-sh32/
 ├── README.md
 ├── requirements.txt
 ├── .env.example
+├── observabilidad/          # EV03: métricas, dashboard y escenarios con variabilidad
 ├── docs/
 │   ├── diagramas/
-│   └── GUION_DEMO.md
+│   ├── capturas_dashboard/
 ├── evidencias/
 └── tests/
     └── prueba_sin_api/
@@ -97,6 +98,16 @@ El proyecto está preparado para ejecutarse en **Google Colab**.
 > La API Key no está incluida en este repositorio. El manual tampoco se incluye, porque tiene prohibición de reproducción.
 
 La cuenta gratuita de Groq permite 200.000 tokens al día con qwen y 7.000 tokens de entrada por minuto. Una ejecución completa usó cerca de 67.000 tokens y unos 25 minutos, por lo que conviene ejecutarla con la cuota del día disponible.
+
+## Observabilidad (EV03, en desarrollo)
+
+La carpeta [`observabilidad/`](observabilidad/README.md) mide el comportamiento del agente desde sus trazas: precisión, consistencia, errores, latencia y uso de recursos. Incluye un dashboard en Streamlit, una prueba de robustez de las reglas con 16 escenarios con variabilidad y una instrumentación opcional para Colab.
+
+```bash
+pip install pandas streamlit altair pytest
+python observabilidad/metricas.py
+streamlit run observabilidad/dashboard.py
+```
 
 ## Casos de prueba
 

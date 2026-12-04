@@ -1,0 +1,120 @@
+[
+  {
+    "solicitud": 1,
+    "etapa": "Manager planifica",
+    "segundos": 2.2,
+    "pct": 0.6
+  },
+  {
+    "solicitud": 1,
+    "etapa": "Técnico Diagnosticador",
+    "segundos": 271.0,
+    "pct": 68.7
+  },
+  {
+    "solicitud": 1,
+    "etapa": "Planificador de Mantenimiento",
+    "segundos": 61.0,
+    "pct": 15.5
+  },
+  {
+    "solicitud": 1,
+    "etapa": "Coordinador de Mantenimiento",
+    "segundos": 36.0,
+    "pct": 9.1
+  },
+  {
+    "solicitud": 1,
+    "etapa": "Manager sintetiza",
+    "segundos": 24.0,
+    "pct": 6.1
+  },
+  {
+    "solicitud": 2,
+    "etapa": "Manager planifica",
+    "segundos": 7.4,
+    "pct": 2.3
+  },
+  {
+    "solicitud": 2,
+    "etapa": "Técnico Diagnosticador",
+    "segundos": 140.0,
+    "pct": 43.4
+  },
+  {
+    "solicitud": 2,
+    "etapa": "Planificador de Mantenimiento",
+    "segundos": 79.0,
+    "pct": 24.5
+  },
+  {
+    "solicitud": 2,
+    "etapa": "Coordinador de Mantenimiento",
+    "segundos": 43.0,
+    "pct": 13.3
+  },
+  {
+    "solicitud": 2,
+    "etapa": "Manager sintetiza",
+    "segundos": 53.0,
+    "pct": 16.4
+  },
+  {
+    "solicitud": 3,
+    "etapa": "Manager planifica",
+    "segundos": 1.0,
+    "pct": 0.3
+  },
+  {
+    "solicitud": 3,
+    "etapa": "Técnico Diagnosticador",
+    "segundos": 186.0,
+    "pct": 48.3
+  },
+  {
+    "solicitud": 3,
+    "etapa": "Planificador de Mantenimiento",
+    "segundos": 83.0,
+    "pct": 21.6
+  },
+  {
+    "solicitud": 3,
+    "etapa": "Coordinador de Mantenimiento",
+    "segundos": 84.0,
+    "pct": 21.8
+  },
+  {
+    "solicitud": 3,
+    "etapa": "Manager sintetiza",
+    "segundos": 31.0,
+    "pct": 8.1
+  },
+  {
+    "solicitud": 4,
+    "etapa": "Manager responde solo",
+    "segundos": 37.7
+  },
+  {
+    "solicitud": 5,
+    "etapa": "Manager responde solo",
+    "segundos": 2.6
+  },
+  {
+    "solicitud": 6,
+    "etapa": "Manager planifica",
+    "segundos": 6.8,
+    "pct": 4.1
+  },
+  {
+    "solicitud": 6,
+    "etapa": "Técnico Diagnosticador",
+    "segundos": 40.0,
+    "pct": 24.3
+  },
+  {
+    "solicitud": 6,
+    "etapa": "Manager sintetiza",
+    "segundos": 118.0,
+    "pct": 71.6
+  }
+]

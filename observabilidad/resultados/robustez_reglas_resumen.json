@@ -1,0 +1,9 @@
+{
+  "escenarios": 16,
+  "deteccion_reporte_ok": 13,
+  "precision_deteccion": 0.812,
+  "criticidad_ok": 9,
+  "criticidad_evaluada": 12,
+  "precision_criticidad": 0.75,
+  "con_consecuencia": 6
+}
