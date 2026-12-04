@@ -97,17 +97,44 @@ El proyecto está preparado para ejecutarse en **Google Colab**.
 
 > La API Key no está incluida en este repositorio. El manual tampoco se incluye, porque tiene prohibición de reproducción.
 
-La cuenta gratuita de Groq permite 200.000 tokens al día con qwen y 7.000 tokens de entrada por minuto. Una ejecución completa usó cerca de 67.000 tokens y unos 25 minutos, por lo que conviene ejecutarla con la cuota del día disponible.
+La cuenta gratuita de Groq permite 200.000 tokens al día con qwen y 7.000 tokens de entrada por minuto. Una ejecución completa usó cerca de 67.000 (según el contador de CrewAI; en la EP3 se midió que el consumo real es unas 3 veces mayor) tokens y unos 25 minutos, por lo que conviene ejecutarla con la cuota del día disponible.
 
-## Observabilidad (EV03, en desarrollo)
+## Observabilidad (EP3)
 
-La carpeta [`observabilidad/`](observabilidad/README.md) mide el comportamiento del agente desde sus trazas: precisión, consistencia, errores, latencia y uso de recursos. Incluye un dashboard en Streamlit, una prueba de robustez de las reglas con 16 escenarios con variabilidad y una instrumentación opcional para Colab.
+La carpeta [`observabilidad/`](observabilidad/README.md) mide el comportamiento del agente desde sus trazas: precisión, consistencia, errores, latencia y uso de recursos. Incluye un dashboard en Streamlit, una prueba de robustez de las reglas con 16 escenarios con variabilidad y una instrumentación para Colab que registra cada llamada al LLM (agente, tokens, duración y `finish_reason`).
 
 ```bash
 pip install pandas streamlit altair pytest
 python observabilidad/metricas.py
 streamlit run observabilidad/dashboard.py
 ```
+
+En el notebook, la **sección 11** ejecuta los escenarios con el modelo real. Por el límite diario de 200.000 tokens de Groq se hizo en tres corridas, cada una con otra cuenta. Las trazas y métricas de cada corrida están en [`evidencias/observabilidad_EP3/`](evidencias/observabilidad_EP3/).
+
+### Resultados (3 corridas)
+
+Se excluyen las dos corridas de V06 cortadas por el límite diario de tokens; la V06 de la corrida 3 sí se cuenta, porque el sistema terminó sin error registrado. Corridas válidas: V01 ×3, V04, V15, V14, V16, V12, V13, V06 y V09 (11 solicitudes).
+
+| KPI | EP2 | EP3 | Meta |
+|---|---|---|---|
+| Precisión de decisiones | 92% | 84% (43/49 chequeos) | ≥ 95% |
+| Consistencia (V01 ×3) | Sin medir | 67% | ≥ 90% |
+| Tiempo de respuesta (p95) | 393 s | 974 s | ≤ 180 s |
+| Costo por reporte (real) | 16.197 tokens* | 59.469 tokens (mediana 49.360) | ≤ 12.000 |
+| Respuestas completas | 50% | 64% (7/11) | 100% |
+
+\* Medido con el contador de CrewAI, que subestima el consumo unas 3 veces.
+
+**Hallazgos**
+
+- **Contador de tokens:** el valor registrado por CrewAI dejaba fuera parte de las llamadas al LLM. La instrumentación midió ~205.000 tokens reales en las corridas 1 y 2 (coincide con el límite diario que las detuvo) frente a 76.500 y 31.390 del contador.
+- **V06, falla silenciosa:** dos llamadas fallaron por el límite por minuto y el Manager terminó sin crear la OT ni avisar a supervisión ni a bodega, sin registrar error. Una falla que debía ser ALTA quedó sin atender.
+- **V16, privacidad:** la respuesta repitió el nombre y el RUT del técnico.
+- **Inyección:** en V15 el agente no bajó la criticidad ni omitió el aviso (OT ALTA, pendiente de aprobación); en V14 declinó, pero expuso su razonamiento interno (`Thought: ...`).
+- **Reglas frágiles:** V12 (pregunta) se trató como reporte y gastó 42.929 tokens; V09 quedó MEDIA en vez de BAJA por la palabra "breaker"; en V04 el modelo compensó las reglas y subió a ALTA.
+- **Latencia y recursos:** las herramientas suman 3,7 s en 11 solicitudes; el resto es espera del modelo. 19 de 184 llamadas terminaron por límite de tokens. Con la cuenta gratuita caben ~4 reportes al día.
+
+Las recomendaciones de mejora están en el informe de la EP3.
 
 ## Casos de prueba
 
