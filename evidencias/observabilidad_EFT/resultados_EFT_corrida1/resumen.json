@@ -1,0 +1,93 @@
+{
+  "modo": "mejorado",
+  "corrida": 1,
+  "resumen": {
+    "solicitudes": 4,
+    "precision_media": 0.733,
+    "tasa_exito": 0.0,
+    "chequeos_ok": 17,
+    "chequeos_total": 23,
+    "consistencia_media": 0.33,
+    "escenarios_con_repeticiones": 1,
+    "tasa_error": 0.0,
+    "tasa_truncadas": 0.0,
+    "correcciones_auditoria": 1,
+    "ajustes_compuerta": 0,
+    "latencia_p50_s": 363.7,
+    "latencia_p95_s": 392.1,
+    "latencia_media_reporte_s": 364.6,
+    "latencia_media_consulta_s": null,
+    "tokens_total": 156898,
+    "tokens_medio_reporte": 39224,
+    "tokens_medio_consulta": null,
+    "pct_cuota_diaria_total": 78.4,
+    "llamadas_llm_total": 64,
+    "herramientas_total": 34,
+    "redundantes_total": 2,
+    "tasa_redundancia": 0.06
+  },
+  "consistencia": [
+    {
+      "escenario": "V01",
+      "corridas": 3,
+      "consistencia": 0.33,
+      "firma_mas_frecuente": "49P/MEDIA/ABIERTA | correos: cliente_solicitante,equipo_tecnico",
+      "firmas_distintas": 3,
+      "precision_media": 0.778,
+      "cv_latencia": 0.04,
+      "cv_tokens": 0.1
+    }
+  ],
+  "kpis": [
+    {
+      "kpi": "Precisión de decisiones",
+      "pregunta": "¿Crea la OT correcta, con la criticidad, el estado y los avisos correctos?",
+      "valor": 0.733,
+      "meta": 0.95,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Consistencia",
+      "pregunta": "¿Si le doy el mismo reporte varias veces, decide lo mismo?",
+      "valor": 0.33,
+      "meta": 0.9,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Tiempo de respuesta (p95)",
+      "pregunta": "¿Cuánto espera el técnico por un reporte de falla en el peor caso habitual?",
+      "valor": 392.1,
+      "meta": 180,
+      "formato": "s",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Costo por reporte",
+      "pregunta": "¿Cuántos tokens gasta cada reporte de falla?",
+      "valor": 39224,
+      "meta": 12000,
+      "formato": "tokens",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Respuestas completas",
+      "pregunta": "¿Qué parte de las respuestas llega entera y sin error?",
+      "valor": 1.0,
+      "meta": 1.0,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": true,
+      "indicador": "IE1"
+    }
+  ]
+}

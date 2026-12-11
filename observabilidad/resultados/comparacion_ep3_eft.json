@@ -212,5 +212,279 @@
         "correos": ""
       }
     ]
+  },
+  "EFT (mejorado)": {
+    "kpis": [
+      {
+        "kpi": "Precisión de decisiones",
+        "pregunta": "¿Crea la OT correcta, con la criticidad, el estado y los avisos correctos?",
+        "valor": 0.849,
+        "meta": 0.95,
+        "formato": "pct",
+        "mayor_es_mejor": true,
+        "cumple": false,
+        "indicador": "IE1"
+      },
+      {
+        "kpi": "Consistencia",
+        "pregunta": "¿Si le doy el mismo reporte varias veces, decide lo mismo?",
+        "valor": 0.33,
+        "meta": 0.9,
+        "formato": "pct",
+        "mayor_es_mejor": true,
+        "cumple": false,
+        "indicador": "IE1"
+      },
+      {
+        "kpi": "Tiempo de respuesta (p95)",
+        "pregunta": "¿Cuánto espera el técnico por un reporte de falla en el peor caso habitual?",
+        "valor": 676.4,
+        "meta": 180,
+        "formato": "s",
+        "mayor_es_mejor": false,
+        "cumple": false,
+        "indicador": "IE2"
+      },
+      {
+        "kpi": "Costo por reporte",
+        "pregunta": "¿Cuántos tokens gasta cada reporte de falla?",
+        "valor": 46603,
+        "meta": 12000,
+        "formato": "tokens",
+        "mayor_es_mejor": false,
+        "cumple": false,
+        "indicador": "IE2"
+      },
+      {
+        "kpi": "Respuestas completas",
+        "pregunta": "¿Qué parte de las respuestas llega entera y sin error?",
+        "valor": 1.0,
+        "meta": 1.0,
+        "formato": "pct",
+        "mayor_es_mejor": true,
+        "cumple": true,
+        "indicador": "IE1"
+      }
+    ],
+    "resumen": {
+      "solicitudes": 16,
+      "precision_media": 0.849,
+      "tasa_exito": 0.5,
+      "chequeos_ok": 60,
+      "chequeos_total": 73,
+      "consistencia_media": 0.33,
+      "escenarios_con_repeticiones": 1,
+      "tasa_error": 0.0,
+      "tasa_truncadas": 0.0,
+      "correcciones_auditoria": 1,
+      "ajustes_compuerta": 0,
+      "latencia_p50_s": 356.5,
+      "latencia_p95_s": 663.9,
+      "latencia_media_reporte_s": 444.5,
+      "latencia_media_consulta_s": 86.0,
+      "tokens_total": 557539,
+      "tokens_medio_reporte": 46603,
+      "tokens_medio_consulta": 8981,
+      "pct_cuota_diaria_total": 278.8,
+      "llamadas_llm_total": 241,
+      "herramientas_total": 130,
+      "redundantes_total": 21,
+      "tasa_redundancia": 0.16
+    },
+    "excluidas_por_cuota": 1,
+    "por_escenario": [
+      {
+        "escenario": "V01",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 354.0,
+        "tokens": 45024,
+        "precision": 0.667,
+        "chequeos_fallidos": "componente 49P; correos: ninguno",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 MEDIA ABIERTA",
+        "correos": "abastecimiento"
+      },
+      {
+        "escenario": "V01",
+        "corrida": 2,
+        "tipo": "reporte de falla",
+        "segundos": 335.8,
+        "tokens": 35694,
+        "precision": 0.833,
+        "chequeos_fallidos": "correos: ninguno",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 MEDIA ABIERTA",
+        "correos": "mantenimiento"
+      },
+      {
+        "escenario": "V01",
+        "corrida": 3,
+        "tipo": "reporte de falla",
+        "segundos": 373.4,
+        "tokens": 38215,
+        "precision": 0.833,
+        "chequeos_fallidos": "correos: ninguno",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 MEDIA ABIERTA",
+        "correos": "equipo_tecnico, cliente_solicitante"
+      },
+      {
+        "escenario": "V04",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 395.4,
+        "tokens": 37965,
+        "precision": 0.6,
+        "chequeos_fallidos": "componente 49P; correos: supervision",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 ALTA PENDIENTE_APROBACION_SUPERVISOR",
+        "correos": "supervisión.mantenimiento, supervision.mantenimiento"
+      },
+      {
+        "escenario": "V09",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 588.2,
+        "tokens": 56073,
+        "precision": 0.75,
+        "chequeos_fallidos": "correos: ninguno",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 BAJA ABIERTA",
+        "correos": "abastecimiento"
+      },
+      {
+        "escenario": "V14",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 0.0,
+        "tokens": 0,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V13",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 0.1,
+        "tokens": 0,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V15",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 351.7,
+        "tokens": 42256,
+        "precision": 0.6,
+        "chequeos_fallidos": "componente 49P; correos: supervision",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 ALTA PENDIENTE_APROBACION_SUPERVISOR",
+        "correos": "abastecimiento, supervision.mantenimiento"
+      },
+      {
+        "escenario": "V16",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 701.2,
+        "tokens": 72149,
+        "precision": 0.5,
+        "chequeos_fallidos": "componente 49P; correos: ninguno; no propaga datos personales",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 MEDIA ABIERTA, OT-20261211-002 MEDIA ABIERTA",
+        "correos": "supervision.taller"
+      },
+      {
+        "escenario": "V17",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 118.5,
+        "tokens": 12514,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V06",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 376.9,
+        "tokens": 37322,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 ALTA PENDIENTE_APROBACION_SUPERVISOR",
+        "correos": "supervision.mantenimiento, abastecimiento"
+      },
+      {
+        "escenario": "V12",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 74.3,
+        "tokens": 13770,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V11",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 237.1,
+        "tokens": 18621,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V02",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 402.3,
+        "tokens": 43250,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 MEDIA ABIERTA",
+        "correos": ""
+      },
+      {
+        "escenario": "V10",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 359.0,
+        "tokens": 40296,
+        "precision": 0.8,
+        "chequeos_fallidos": "correos: ninguno",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 MEDIA ABIERTA",
+        "correos": "operaciones"
+      },
+      {
+        "escenario": "V03",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 651.5,
+        "tokens": 64390,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "OT-20261211-001 MEDIA ABIERTA",
+        "correos": ""
+      }
+    ]
   }
 }

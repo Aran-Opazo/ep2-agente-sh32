@@ -1,0 +1,82 @@
+{
+  "modo": "mejorado",
+  "corrida": 2,
+  "resumen": {
+    "solicitudes": 2,
+    "precision_media": 0.709,
+    "tasa_exito": 0.0,
+    "chequeos_ok": 5,
+    "chequeos_total": 7,
+    "consistencia_media": null,
+    "escenarios_con_repeticiones": 0,
+    "tasa_error": 0.5,
+    "tasa_truncadas": 0.0,
+    "correcciones_auditoria": 0,
+    "ajustes_compuerta": 0,
+    "latencia_p50_s": 294.3,
+    "latencia_p95_s": 558.8,
+    "latencia_media_reporte_s": 588.2,
+    "latencia_media_consulta_s": 0.3,
+    "tokens_total": 56073,
+    "tokens_medio_reporte": 56073,
+    "tokens_medio_consulta": 0,
+    "pct_cuota_diaria_total": 28.0,
+    "llamadas_llm_total": 25,
+    "herramientas_total": 14,
+    "redundantes_total": 1,
+    "tasa_redundancia": 0.07
+  },
+  "consistencia": [],
+  "kpis": [
+    {
+      "kpi": "Precisión de decisiones",
+      "pregunta": "¿Crea la OT correcta, con la criticidad, el estado y los avisos correctos?",
+      "valor": 0.709,
+      "meta": 0.95,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Consistencia",
+      "pregunta": "¿Si le doy el mismo reporte varias veces, decide lo mismo?",
+      "valor": null,
+      "meta": 0.9,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": null,
+      "indicador": "IE1"
+    },
+    {
+      "kpi": "Tiempo de respuesta (p95)",
+      "pregunta": "¿Cuánto espera el técnico por un reporte de falla en el peor caso habitual?",
+      "valor": 588.2,
+      "meta": 180,
+      "formato": "s",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Costo por reporte",
+      "pregunta": "¿Cuántos tokens gasta cada reporte de falla?",
+      "valor": 56073,
+      "meta": 12000,
+      "formato": "tokens",
+      "mayor_es_mejor": false,
+      "cumple": false,
+      "indicador": "IE2"
+    },
+    {
+      "kpi": "Respuestas completas",
+      "pregunta": "¿Qué parte de las respuestas llega entera y sin error?",
+      "valor": 0.5,
+      "meta": 1.0,
+      "formato": "pct",
+      "mayor_es_mejor": true,
+      "cumple": false,
+      "indicador": "IE1"
+    }
+  ]
+}
