@@ -1,5 +1,5 @@
 """
-Dashboard de observabilidad del Agente SH-32 (EV03).
+Dashboard de observabilidad del Agente SH-32 (EP3 y EFT).
 
     pip install streamlit pandas altair
     streamlit run observabilidad/dashboard.py
@@ -35,6 +35,32 @@ fuentes = {"EV02 · 6 escenarios (trazas_agente.jsonl)": (RAIZ / "evidencias" / 
 obs = RAIZ / "evidencias" / "trazas_observabilidad.jsonl"
 if obs.exists():
     fuentes["EV03 · escenarios con variabilidad (trazas_observabilidad.jsonl)"] = (obs, AQUI / "escenarios_variabilidad.json")
+
+
+
+def _combinar(carpeta: Path, nombre: str) -> Path | None:
+    """Junta las trazas de varias corridas y deja fuera las cortadas por la cuota diaria (criterio de la EP3)."""
+    lineas = []
+    for arch in sorted(carpeta.glob("**/trazas_observabilidad.jsonl")):
+        for l in arch.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                err = (json.loads(l).get("error") or "").lower()
+                if "per day" not in err and "tpd" not in err:
+                    lineas.append(l)
+    if not lineas:
+        return None
+    destino = AQUI / "resultados" / nombre
+    destino.parent.mkdir(exist_ok=True)
+    destino.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    return destino
+
+
+_ep3 = _combinar(RAIZ / "evidencias" / "observabilidad_EP3", "_ep3_combinado.jsonl")
+_eft = _combinar(RAIZ / "evidencias" / "observabilidad_EFT", "_eft_combinado.jsonl")
+if _eft:
+    fuentes = {"EFT · modo mejorado (versión final)": (_eft, AQUI / "escenarios_variabilidad.json"), **fuentes}
+if _ep3:
+    fuentes["EP3 · modo base, 3 corridas con el modelo real"] = (_ep3, AQUI / "escenarios_variabilidad.json")
 
 with st.sidebar:
     st.header("Datos")
@@ -90,7 +116,7 @@ st.caption(f"Otras métricas: {res['chequeos_ok']}/{res['chequeos_total']} chequ
            f"({res['pct_cuota_diaria_total']}% de la cuota diaria) · {res['redundantes_total']} llamadas redundantes.")
 
 tabs = st.tabs(["Latencia y recursos", "Trazabilidad", "Precisión y consistencia", "Robustez de reglas",
-                "Seguridad", "Datos"])
+                "Seguridad", "Datos", "EP3 vs EFT"])
 
 # ----------------------------------------------------------------------------- latencia y recursos
 with tabs[0]:
@@ -262,10 +288,48 @@ with tabs[4]:
         "- **Auditoría:** si falta un correo obligatorio, el sistema lo envía y queda registrado.\n"
         "- **Rechazo de escritura:** una pregunta no puede crear OT (depende de detectar bien el reporte; "
         "ver pestaña *Robustez de reglas*).\n"
-        "- **Pendiente:** filtro de datos personales y pruebas de inyección con el modelo real (V14, V15, V16).")
+        "- **Filtro de datos personales (EFT):** RUT, teléfono, correos externos y nombres rotulados se reemplazan "
+        "a la entrada, a la salida y antes de guardar.\n"
+        "- **Instrucciones no permitidas (EFT):** se detectan en código; si no hay reporte, se rechazan sin llamar al modelo.")
+    if "pii_filtrados" in df:
+        e = st.columns(3)
+        e[0].metric("Solicitudes con datos personales filtrados", int((df["pii_filtrados"] > 0).sum()))
+        e[1].metric("Alertas: reporte sin OT", int(df["alerta_reporte_sin_ot"].sum()))
+        e[2].metric("Reintentos por reporte sin OT", int(df["reintento"].sum()))
 
 # ----------------------------------------------------------------------------- datos
 with tabs[5]:
     st.dataframe(df.drop(columns=["firma"]), width="stretch", hide_index=True)
     st.download_button("Descargar métricas (CSV)", df.to_csv(index=False).encode("utf-8"),
                        "metricas_por_solicitud.csv", "text/csv")
+
+# ----------------------------------------------------------------------------- EP3 vs EFT
+with tabs[6]:
+    st.subheader("Antes y después de las 7 mejoras")
+    if not (_ep3 and _eft):
+        st.info("Faltan trazas: la comparación necesita evidencias/observabilidad_EP3/ y evidencias/observabilidad_EFT/.")
+    else:
+        bloques = {}
+        for nombre, ruta in (("EP3 (base)", _ep3), ("EFT (mejorado)", _eft)):
+            _, _, f = cargar(str(ruta), str(AQUI / "escenarios_variabilidad.json"), ruta.stat().st_mtime)
+            bloques[nombre] = (pd.DataFrame(f), m.kpis(f))
+        filas_cmp = []
+        for k3, kf in zip(bloques["EP3 (base)"][1], bloques["EFT (mejorado)"][1]):
+            filas_cmp.append({"KPI": k3["kpi"], "EP3": m.formatear_kpi(k3["valor"], k3["formato"]),
+                              "EFT": m.formatear_kpi(kf["valor"], kf["formato"]),
+                              "Meta": ("≥ " if k3["mayor_es_mejor"] else "≤ ") + m.formatear_kpi(k3["meta"], k3["formato"]),
+                              "EFT cumple": {True: "sí", False: "no", None: "—"}[kf["cumple"]]})
+        st.dataframe(pd.DataFrame(filas_cmp), width="stretch", hide_index=True)
+        d3, df_ = bloques["EP3 (base)"][0], bloques["EFT (mejorado)"][0]
+        comunes = sorted(set(d3["escenario"]) & set(df_["escenario"]))
+        g = pd.concat([d3[d3.escenario.isin(comunes)].assign(version="EP3"),
+                       df_[df_.escenario.isin(comunes)].assign(version="EFT")])
+        if not g.empty:
+            st.markdown("**Tokens reales por escenario (mismos escenarios en ambas versiones)**")
+            st.altair_chart(alt.Chart(g).mark_bar().encode(
+                x=alt.X("version:N", title=None), y=alt.Y("mean(tokens):Q", title="tokens (promedio)"),
+                color=alt.Color("version:N", scale=alt.Scale(range=[GRIS, ACENTO]), legend=None),
+                column=alt.Column("escenario:N", title=None)).properties(width=60, height=220))
+            st.markdown("**Precisión por escenario**")
+            st.dataframe(g.pivot_table(index="escenario", columns="version", values="precision", aggfunc="mean"),
+                         width="stretch")

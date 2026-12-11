@@ -1,5 +1,5 @@
 """
-Instrumentación de observabilidad para el notebook EP2_Agente_SH32.ipynb (EV03).
+Instrumentación de observabilidad para el notebook del Agente SH-32 (EP3 y EFT).
 
 NO modifica el notebook: se ejecuta en una celda nueva DESPUÉS de la sección 5
 ("Equipo de agentes"), cuando ya existen `SistemaJerarquico`, las herramientas y la memoria:
@@ -118,6 +118,8 @@ def _medir(clase):
 
 for _c in (ToolManual, ToolHistorial, ToolStock, ToolCriticidad, ToolOT, ToolCorreo):
     _medir(_c)
+if "ToolNormativa" in globals():          # EFT: fuente externa (DAN 43)
+    _medir(ToolNormativa)
 
 
 # ---------------------------------------------------------------- 3. Traza enriquecida
@@ -142,6 +144,9 @@ def _atender_observado(self, solicitud, mostrar=True, escenario_id=None, corrida
         "s_espera_overhead": round(max(traza["segundos"] - s_llm - s_herr, 0), 1),
         "llm_cortadas_por_limite": sum(c.get("finish_reason") == "length" for c in llamadas),
         "llm_fallidas": sum(bool(c.get("error")) for c in llamadas),
+        # El contador de CrewAI (traza["tokens"]) deja fuera parte de las llamadas (hallazgo de la EP3):
+        # el costo real es la suma de los tokens que informa el proveedor en cada llamada.
+        "tokens_reales": sum((c.get("tokens_entrada") or 0) + (c.get("tokens_salida") or 0) for c in llamadas),
         "rss_mb": round(psutil.Process().memory_info().rss / 2**20, 1) if psutil else None,
     })
     with ARCH_TRAZAS_OBS.open("a", encoding="utf-8") as f:
@@ -183,7 +188,10 @@ def _restaurar(foto):
     ENTORNO["inventario"].update(copy.deepcopy(foto["inventario"]))
 
 
-TOKENS_ESTIMADOS = {"reporte": 16_200, "consulta": 6_300}   # promedios medidos en la EV02
+# Tokens REALES estimados por solicitud (EP3: ~59.000 por reporte en modo base). En modo mejorado se
+# usa una estimación conservadora; el presupuesto se descuenta con los tokens reales medidos.
+TOKENS_ESTIMADOS = ({"reporte": 30_000, "consulta": 8_000} if globals().get("MEJORADO")
+                    else {"reporte": 59_000, "consulta": 15_000})
 
 
 def correr_escenarios(ruta="observabilidad/escenarios_variabilidad.json", ids=None, repeticiones=1,
@@ -221,7 +229,7 @@ def correr_escenarios(ruta="observabilidad/escenarios_variabilidad.json", ids=No
                 t = sesion.atender(e["texto"], mostrar=mostrar, escenario_id=e["id"], corrida=rep)
             finally:
                 _restaurar(foto)
-            usados += t.get("tokens") or 0
+            usados += t.get("tokens_reales") or t.get("tokens") or 0
             trazas.append(t)
             ots = ", ".join(f"{o['criticidad']}/{o['estado']}" for o in t["ots_creadas"]) or "sin OT"
             print(f"  {e['id']} r{rep}: {t['segundos']} s, {t.get('tokens')} tok, {ots}"

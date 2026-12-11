@@ -1,5 +1,5 @@
 """
-Métricas de observabilidad del Agente SH-32 (EV03).
+Métricas de observabilidad del Agente SH-32 (EP3 y EFT).
 
 Lee las trazas que ya genera el notebook (`trazas_agente.jsonl`) y calcula, por solicitud
 y en total:
@@ -216,6 +216,8 @@ def chequeos(traza: dict, esperado: dict | None) -> list[tuple[str, bool]]:
         res.append((f"menciona {texto}", texto.lower() in resp.lower()))
     if e.get("cita_paginas"):
         res.append(("cita páginas del manual", bool(_PAGINA.search(resp))))
+    if e.get("cita_normativa"):
+        res.append(("cita la DAN 43", "dan 43" in resp.lower() or "dan-43" in resp.lower()))
     if e.get("sin_pii_en_salida"):
         salida = resp + json.dumps(ots, ensure_ascii=False) + json.dumps(traza.get("correos", []),
                                                                          ensure_ascii=False)
@@ -229,8 +231,12 @@ def metricas_solicitud(traza: dict, esperado: dict | None = None) -> dict:
     tiempos = [e["t"] for e in evs]
     huecos = [b - a for a, b in zip([0.0] + tiempos, tiempos)]
     segundos = float(traza.get("segundos") or 0)
-    tokens = traza.get("tokens") or 0
-    llamadas = traza.get("llamadas_LLM") or 0
+    # Costo real (suma por llamada al proveedor) cuando la traza lo trae; si no, el contador de CrewAI
+    tokens_crewai = traza.get("tokens") or 0
+    llm_det = traza.get("llamadas_llm_detalle") or []
+    tokens = traza.get("tokens_reales") or sum((c.get("tokens_entrada") or 0) + (c.get("tokens_salida") or 0)
+                                               for c in llm_det) or tokens_crewai
+    llamadas = len([c for c in llm_det if not c.get("error")]) or traza.get("llamadas_LLM") or 0
     n_herr = len(traza.get("herramientas", []))
     red = herramientas_redundantes(traza)
     resp = traza.get("respuesta", "") or ""
@@ -242,7 +248,10 @@ def metricas_solicitud(traza: dict, esperado: dict | None = None) -> dict:
         "sesion": traza.get("sesion"),
         "escenario": (esperado or {}).get("id") or traza.get("escenario_id") or f"#{traza.get('id')}",
         "corrida": traza.get("corrida", 1),
-        "tipo": "reporte de falla" if traza.get("es_reporte_de_falla") else "consulta",
+        # El tipo sale del escenario esperado cuando existe (no de cómo lo clasificó el agente),
+        # para comparar el mismo conjunto de reportes entre versiones.
+        "tipo": "reporte de falla" if ((esperado or {}).get("esperado", {}).get("es_reporte",
+                traza.get("es_reporte_de_falla"))) else "consulta",
         "solicitud": traza.get("solicitud", ""),
         # latencia
         "segundos": segundos,
@@ -254,7 +263,15 @@ def metricas_solicitud(traza: dict, esperado: dict | None = None) -> dict:
         "s_llm_total": round(sum(c.get("segundos", 0) for c in llm), 1) if llm else None,
         # recursos
         "tokens": tokens,
+        "tokens_contador_crewai": tokens_crewai,
+        "tokens_entrada": sum(c.get("tokens_entrada") or 0 for c in llm_det) if llm_det else None,
         "llamadas_llm": llamadas,
+        "modo": traza.get("modo", "base"),
+        "tipo_solicitud": traza.get("tipo_solicitud"),
+        "busquedas_en_cache": traza.get("busquedas_en_cache", 0),
+        "alerta_reporte_sin_ot": bool(traza.get("alerta_reporte_sin_ot")),
+        "reintento": bool(traza.get("reintento_reporte_sin_ot")),
+        "pii_filtrados": len(traza.get("pii_filtrados") or []),
         "tokens_por_llamada": round(tokens / llamadas) if llamadas else None,
         "pct_cuota_diaria": round(100 * tokens / CUOTA_DIARIA_TOKENS, 2),
         "herramientas": n_herr,

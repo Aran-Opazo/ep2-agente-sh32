@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph IN[Fuentes internas del taller]
+      MAN[Manual eléctrico SH-32<br/>PDF, 54 págs., 146 fragmentos] --> I1[pdfplumber por página<br/>chunks 1000 / 150]
+      HIS[Historial de fallas y OT<br/>JSONL] --> I3[(FAISS memoria LP)]
+    end
+    subgraph EX[Fuente externa pública]
+      DAN[DAN 43 Mantenimiento DGAC<br/>Diario Oficial 28-03-2022<br/>13 págs., 64 fragmentos] -->|descarga automática<br/>o subida manual| I2[pdfplumber por página<br/>chunks 1000 / 150]
+    end
+    I1 --> E[Embeddings MiniLM multilingüe<br/>normalizados]
+    I2 --> E
+    E --> V1[(FAISS manual<br/>umbral calibrado 1,261)]
+    E --> V2[(FAISS DAN 43<br/>umbral calibrado propio)]
+    Q[Consulta del agente] --> V1 & V2 & I3
+    V1 -->|dist ≤ umbral<br/>2 fragmentos · pág.| R[Contexto con fuente y página]
+    V2 -->|dist ≤ umbral<br/>2 fragmentos · pág.| R
+    I3 -->|casos similares| R
+    V1 -->|dist > umbral| S[SIN_RESULTADOS_RELEVANTES<br/>el agente no inventa]
+    R --> LLM[Agente responde citando<br/>manual pág. X · DAN 43 pág. Y · OT]

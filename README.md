@@ -6,6 +6,24 @@ Integrantes: Diego Cabrera, Luis Muñoz, Aran Opazo y Eric Rubilar.
 
 El proyecto consiste en un agente que atiende reportes de fallas eléctricas de la flota de helicópteros SH-32 en un taller de mantenimiento ficticio. El agente busca información en el manual eléctrico, revisa fallas anteriores, decide qué tan grave es la falla, revisa si hay repuesto, crea una orden de trabajo y avisa a quien corresponde.
 
+## Versión final (EFT)
+
+La versión final está en **`EFT_Agente_SH32.ipynb`**. Respecto de la EP3:
+
+- **RAG con dos fuentes:** el manual eléctrico (fuente interna) y la norma **DAN 43 "Mantenimiento" de la DGAC** (fuente externa pública, descargada desde el Diario Oficial). Cada una tiene su índice FAISS, su umbral calibrado y su herramienta (`buscar_manual`, `buscar_normativa`).
+- **Las 7 mejoras de la EP3**, activadas con `MODO = "mejorado"` (con `MODO = "base"` el agente queda como en la EP3):
+  1. Manager con 900 tokens y respuestas de máximo 350 palabras.
+  2. Caché de búsquedas y 3 intentos para el Diagnosticador.
+  3. Mejor reconocimiento de reportes y clasificación de la solicitud en código antes del modelo.
+  4. Reglas con vuelo implícito, TR2 = ALTA y fallas cosméticas = BAJA.
+  5. Filtro de datos personales (RUT con dígito verificador, teléfono, correo, nombre).
+  6. Instrucciones más cortas, menos fragmentos y memoria de corto plazo con resumen.
+  7. Reintento y alerta a supervisión si un reporte termina sin OT.
+- **Seguridad:** detección de instrucciones no permitidas (inyección), respuestas sin razonamiento interno y mínimo privilegio (una pregunta no recibe agentes con herramientas de escritura).
+- **Observabilidad:** la sección 10 corre la batería de escenarios en modo mejorado; `observabilidad/comparar_ep3_eft.py` y la pestaña *EP3 vs EFT* del dashboard comparan con la EP3 usando tokens reales.
+
+`EP2_Agente_SH32.ipynb` se conserva como estaba en la EP3.
+
 ## Objetivo
 
 Hoy una persona tiene que hacer todos esos pasos a mano. El objetivo es que un equipo de agentes los haga por su cuenta, deje registro de lo que hizo y deje en manos de una persona los casos graves.
@@ -27,13 +45,13 @@ Las fallas de criticidad ALTA nunca se aprueban solas: la orden de trabajo queda
 | Agente | Qué hace | Herramientas |
 |---|---|---|
 | Jefe de Taller (Manager) | Decide qué hacer con cada solicitud, reparte el trabajo y revisa los resultados | Ninguna, solo delega |
-| Técnico Diagnosticador | Encuentra el sistema y el componente con el manual y el historial | `buscar_manual`, `buscar_historial_fallas` |
-| Planificador de Mantenimiento | Decide la criticidad y revisa si hay repuesto | `evaluar_criticidad`, `consultar_stock` |
+| Técnico Diagnosticador | Encuentra el sistema y el componente con el manual y el historial | `buscar_manual`, `buscar_historial_fallas`, `buscar_normativa` (EFT) |
+| Planificador de Mantenimiento | Decide la criticidad y revisa si hay repuesto | `evaluar_criticidad`, `consultar_stock`, `buscar_normativa` (EFT) |
 | Coordinador de Mantenimiento | Crea la orden de trabajo y avisa | `crear_orden_trabajo`, `enviar_correo` |
 
 Las herramientas son de tres tipos:
 
-- **Consulta:** `buscar_manual`, `buscar_historial_fallas` y `consultar_stock`.
+- **Consulta:** `buscar_manual`, `buscar_historial_fallas`, `buscar_normativa` (EFT) y `consultar_stock`.
 - **Razonamiento:** `evaluar_criticidad`.
 - **Escritura:** `crear_orden_trabajo` y `enviar_correo`.
 
@@ -79,7 +97,8 @@ ep2-agente-sh32/
     └── prueba_sin_api/
 ```
 
-- `EP2_Agente_SH32.ipynb`: notebook principal con el agente, las pruebas y los escenarios.
+- `EFT_Agente_SH32.ipynb`: versión final (EFT) del agente, con la DAN 43 y las 7 mejoras.
+- `EP2_Agente_SH32.ipynb`: notebook de la EP2/EP3 con el agente, las pruebas y los escenarios.
 - `docs/diagramas/`: diagramas de la arquitectura.
 - `evidencias/`: resultados guardados de la ejecución (órdenes, correos, registros y tablas).
 - `tests/prueba_sin_api/`: prueba que ejecuta el notebook completo sin conexión, con un modelo simulado.
@@ -149,7 +168,7 @@ Las recomendaciones de mejora están en el informe de la EP3.
 
 Los archivos de esa ejecución están en `evidencias/`. La compuerta y la auditoría no tuvieron que corregir al equipo en ningún caso.
 
-Además, el notebook tiene 9 pruebas de las herramientas que no usan el modelo, por ejemplo que una falla en vuelo quede como ALTA aunque el agente proponga MEDIA. La prueba de `tests/prueba_sin_api/` ejecuta el notebook completo con un modelo simulado y comprueba 14 resultados.
+Además, el notebook tiene 9 pruebas de las herramientas que no usan el modelo, por ejemplo que una falla en vuelo quede como ALTA aunque el agente proponga MEDIA. La prueba de `tests/prueba_sin_api/` ejecuta el notebook completo con un modelo simulado y comprueba 14 resultados. Para la EFT, `tests/prueba_sin_api/correr_eft.py` ejecuta `EFT_Agente_SH32.ipynb` en los dos modos (18 chequeos en mejorado, 12 en base) y el notebook suma 11 pruebas nuevas de las mejoras sin modelo (20 en total).
 
 ## Limitaciones
 

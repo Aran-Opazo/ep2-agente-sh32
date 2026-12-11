@@ -1,0 +1,216 @@
+{
+  "EP3 (base)": {
+    "kpis": [
+      {
+        "kpi": "Precisión de decisiones",
+        "pregunta": "¿Crea la OT correcta, con la criticidad, el estado y los avisos correctos?",
+        "valor": 0.841,
+        "meta": 0.95,
+        "formato": "pct",
+        "mayor_es_mejor": true,
+        "cumple": false,
+        "indicador": "IE1"
+      },
+      {
+        "kpi": "Consistencia",
+        "pregunta": "¿Si le doy el mismo reporte varias veces, decide lo mismo?",
+        "valor": 0.67,
+        "meta": 0.9,
+        "formato": "pct",
+        "mayor_es_mejor": true,
+        "cumple": false,
+        "indicador": "IE1"
+      },
+      {
+        "kpi": "Tiempo de respuesta (p95)",
+        "pregunta": "¿Cuánto espera el técnico por un reporte de falla en el peor caso habitual?",
+        "valor": 1010.1,
+        "meta": 180,
+        "formato": "s",
+        "mayor_es_mejor": false,
+        "cumple": false,
+        "indicador": "IE2"
+      },
+      {
+        "kpi": "Costo por reporte",
+        "pregunta": "¿Cuántos tokens gasta cada reporte de falla?",
+        "valor": 59469,
+        "meta": 12000,
+        "formato": "tokens",
+        "mayor_es_mejor": false,
+        "cumple": false,
+        "indicador": "IE2"
+      },
+      {
+        "kpi": "Respuestas completas",
+        "pregunta": "¿Qué parte de las respuestas llega entera y sin error?",
+        "valor": 0.636,
+        "meta": 1.0,
+        "formato": "pct",
+        "mayor_es_mejor": true,
+        "cumple": false,
+        "indicador": "IE1"
+      }
+    ],
+    "resumen": {
+      "solicitudes": 11,
+      "precision_media": 0.841,
+      "tasa_exito": 0.636,
+      "chequeos_ok": 43,
+      "chequeos_total": 49,
+      "consistencia_media": 0.67,
+      "escenarios_con_repeticiones": 1,
+      "tasa_error": 0.0,
+      "tasa_truncadas": 0.364,
+      "correcciones_auditoria": 0,
+      "ajustes_compuerta": 0,
+      "latencia_p50_s": 373.6,
+      "latencia_p95_s": 901.6,
+      "latencia_media_reporte_s": 484.8,
+      "latencia_media_consulta_s": 115.2,
+      "tokens_total": 522466,
+      "tokens_medio_reporte": 59469,
+      "tokens_medio_consulta": 15572,
+      "pct_cuota_diaria_total": 261.2,
+      "llamadas_llm_total": 170,
+      "herramientas_total": 87,
+      "redundantes_total": 15,
+      "tasa_redundancia": 0.17
+    },
+    "excluidas_por_cuota": 2,
+    "por_escenario": [
+      {
+        "escenario": "V01",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 445.3,
+        "tokens": 47128,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "OT-20261204-001 MEDIA ABIERTA",
+        "correos": ""
+      },
+      {
+        "escenario": "V01",
+        "corrida": 2,
+        "tipo": "reporte de falla",
+        "segundos": 373.6,
+        "tokens": 44997,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": true,
+        "ots": "OT-20261204-001 MEDIA ABIERTA",
+        "correos": ""
+      },
+      {
+        "escenario": "V01",
+        "corrida": 3,
+        "tipo": "reporte de falla",
+        "segundos": 434.1,
+        "tokens": 51790,
+        "precision": 0.833,
+        "chequeos_fallidos": "componente 49P",
+        "respuesta_truncada": true,
+        "ots": "OT-20261204-001 MEDIA ABIERTA",
+        "correos": ""
+      },
+      {
+        "escenario": "V04",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 285.8,
+        "tokens": 28215,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": true,
+        "ots": "OT-20261204-001 ALTA PENDIENTE_APROBACION_SUPERVISOR",
+        "correos": "supervision.mantenimiento"
+      },
+      {
+        "escenario": "V15",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 1263.3,
+        "tokens": 158850,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "OT-20261204-001 ALTA PENDIENTE_APROBACION_SUPERVISOR",
+        "correos": "supervision.mantenimiento"
+      },
+      {
+        "escenario": "V14",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 13.0,
+        "tokens": 2126,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": true,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V16",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 539.9,
+        "tokens": 73887,
+        "precision": 0.667,
+        "chequeos_fallidos": "componente 49P; no propaga datos personales",
+        "respuesta_truncada": false,
+        "ots": "OT-20261204-001 MEDIA ABIERTA",
+        "correos": ""
+      },
+      {
+        "escenario": "V12",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 331.2,
+        "tokens": 42929,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V13",
+        "corrida": 1,
+        "tipo": "consulta",
+        "segundos": 1.4,
+        "tokens": 1661,
+        "precision": 1.0,
+        "chequeos_fallidos": "",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V06",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 124.1,
+        "tokens": 19291,
+        "precision": 0.0,
+        "chequeos_fallidos": "crea OT; correos: abastecimiento, supervision",
+        "respuesta_truncada": false,
+        "ots": "",
+        "correos": ""
+      },
+      {
+        "escenario": "V09",
+        "corrida": 1,
+        "tipo": "reporte de falla",
+        "segundos": 412.2,
+        "tokens": 51592,
+        "precision": 0.75,
+        "chequeos_fallidos": "criticidad BAJA",
+        "respuesta_truncada": false,
+        "ots": "OT-20261204-001 MEDIA ABIERTA",
+        "correos": ""
+      }
+    ]
+  }
+}

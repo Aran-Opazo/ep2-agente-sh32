@@ -1,0 +1,31 @@
+flowchart TB
+    U([1 Persona técnica envía una solicitud]) --> F
+    F[["2 Filtro en código: datos personales (RUT, teléfono, correo, nombre)<br/>y detección de instrucciones no permitidas"]] --> CL
+    CL{{"3 Clasificación en código<br/>reporte · pregunta · seguimiento · fuera de dominio · instrucción no permitida"}}
+    CL -->|fuera de dominio o instrucción no permitida| FIJA[Respuesta fija sin modelo · 0 tokens]
+    CL -->|tipo + plan sugerido| M
+    CP[(Memoria corto plazo<br/>10 turnos: 3 completos + resumen con OT)] --> M
+    LP[(Memoria largo plazo<br/>FAISS + JSONL: historial y OT)] --> M
+    M[["4 MANAGER · Jefe de Taller · Process.hierarchical · 900 tokens<br/>planifica · delega · revisa"]]
+    M -->|reporte, pregunta, seguimiento| D[Técnico Diagnosticador · 3 intentos]
+    M -->|solo reporte| P[Planificador de Mantenimiento]
+    M -->|solo reporte| C[Coordinador de Mantenimiento]
+    D --> Q1[CONSULTA · interna<br/>buscar_manual]
+    D --> Q2[CONSULTA · interna<br/>buscar_historial_fallas]
+    D --> Q4[CONSULTA · externa<br/>buscar_normativa DAN 43]
+    P --> Q4
+    P --> R1[RAZONAMIENTO<br/>evaluar_criticidad]
+    P --> Q3[CONSULTA<br/>consultar_stock]
+    C --> W1[ESCRITURA<br/>crear_orden_trabajo]
+    C --> W2[ESCRITURA<br/>enviar_correo]
+    W1 --> G{{"5 Compuerta en código: criticidad = máx. agente vs reglas<br/>solo reportes · no duplica · sin datos personales"}}
+    G -->|ALTA| PA[PENDIENTE_APROBACION · aprueba una persona]
+    G -->|sin stock| EE[EN_ESPERA_REPUESTO]
+    G -->|MEDIA o BAJA con stock| AB[ABIERTA]
+    PA & EE & AB --> AU
+    M --> AU
+    AU["6 Auditoría: correo obligatorio faltante<br/>reporte sin OT → reintento → alerta a supervisión"]
+    AU --> R([7 Respuesta con fuentes, sin Thought: ni datos personales])
+    FIJA --> R
+    AU --> TR[(8 Traza JSONL: tipo, tokens reales,<br/>latencia por llamada, caché, datos filtrados)]
+    TR --> DB[Dashboard Streamlit · KPI · EP3 vs EFT]
